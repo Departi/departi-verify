@@ -1,6 +1,6 @@
 {
   "name": "departi-verify",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Checks a Departi entry-proof file offline: each entry against its leaf, the Merkle path to the day's root, Departi's signature on the day record, and the OpenTimestamps file.",
   "license": "MIT",
   "private": true,

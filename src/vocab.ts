@@ -57,8 +57,12 @@ export type TransitMarker = (typeof TRANSIT_MARKERS)[number]
 export const ACCURACY_CLASSES = ['lt_100m', 'lt_1km', 'lt_10km', 'ge_10km'] as const
 export type AccuracyClass = (typeof ACCURACY_CLASSES)[number]
 
-/** Part 3 — fix source (GPS / Wi-Fi / cell). */
-export const FIX_SOURCES = ['gps', 'wifi', 'cell'] as const
+/**
+ * Part 3 — fix source (GPS / Wi-Fi / cell). `mock` (24 Dec 2026, addendum 2026-12-23 item 1): the OS says the fix came
+ * from software, not the radio (Android `Location.isMock()`, iOS `CLLocationSourceInformation.isSimulatedBySoftware`).
+ * A new value, not a new version (canonical serialization §1).
+ */
+export const FIX_SOURCES = ['gps', 'wifi', 'cell', 'mock'] as const
 export type FixSource = (typeof FIX_SOURCES)[number]
 
 /** Part 2 item 5 — workday entry. */
