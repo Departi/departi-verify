@@ -1,0 +1,23 @@
+{
+  "name": "departi-verify",
+  "version": "1.0.0",
+  "description": "Checks a Departi entry-proof file offline: each entry against its leaf, the Merkle path to the day's root, Departi's signature on the day record, and the OpenTimestamps file.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node verifier/build.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "4.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "esbuild": "0.28.2",
+    "typescript": "6.0.3",
+    "vitest": "4.1.11"
+  }
+}
