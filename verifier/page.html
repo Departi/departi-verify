@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<title>Departi entry-proof verifier (offline)</title>
+<title>Departi export and entry-proof verifier (offline)</title>
 <style>
   body { font: 15px/1.5 system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; color: #111; }
   label { display: block; margin: .75rem 0 .25rem; font-weight: 600; }
@@ -15,11 +15,11 @@
 </style>
 </head>
 <body>
-<h1>Departi entry-proof verifier</h1>
-<p>This page works offline and sends nothing anywhere (its security policy forbids any connection). It checks that each
-entry hashes to its leaf, that the leaf's Merkle path leads to the day's root, that Departi's published key signed the
+<h1>Departi export and entry-proof verifier</h1>
+<p>This page works offline and sends nothing anywhere (its security policy forbids any connection). For a signed export it checks Departi's export signature and that the export ID matches the file's
+contents. For every entry it checks that the entry hashes to its leaf, that the leaf's Merkle path leads to the day's root, that Departi's published key signed the
 day record, and that the OpenTimestamps file is over the same root.</p>
-<label for="proofs">Proof file (proofs.json, from the export)</label>
+<label for="proofs">Export file (departi-export.json, attached to the export PDF) or proof file (proofs.json)</label>
 <input id="proofs" type="file" accept="application/json,.json">
 <label for="keys">Key history (keys.json, downloaded separately from Departi's anchor bucket)</label>
 <input id="keys" type="file" accept="application/json,.json">

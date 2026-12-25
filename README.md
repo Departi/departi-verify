@@ -6,7 +6,7 @@ It answers one question for each entry: is this the entry exactly as it was reco
 
 ## What you need
 
-1. **The proof file** (`proofs.json`). It comes with the person's signed export from Departi, or from their account (`GET /v1/evidence/proofs`).
+1. **The export file or the proof file.** A signed export from Departi is a PDF with a file attached to it, `departi-export.json`: open the PDF's attachments in your PDF reader and save that file. The person can also download a bare proof file (`proofs.json`) from their account (`GET /v1/evidence/proofs`).
 2. **The key history** (`keys.json`). Download it yourself from Departi's public anchor store, not from the person who gave you the proof file:
    `https://departi-anchor-roots.s3.fr-par.scw.cloud/v1/keys.json`
    This matters. A proof file could carry a forger's key with it, so the verifier only trusts the key history you pass it. If the proof file carries keys of its own, the report says whether they match yours.
@@ -18,10 +18,20 @@ It answers one question for each entry: is this the entry exactly as it was reco
 **The command line** (Node.js 20 or later). Download `departi-verify.mjs` from the same release, then run:
 
 ```sh
+node departi-verify.mjs departi-export.json keys.json
 node departi-verify.mjs proofs.json keys.json
 ```
 
 The exit code is 0 when every sealed entry checks, 1 when at least one does not, and 2 when a file cannot be read.
+
+## A signed export
+
+For `departi-export.json` the tool first checks the export itself, then every entry in it:
+
+- **The export ID** printed on the PDF (it starts with `DX-`) is computed from the file's contents. The tool recomputes it; a changed file gives another ID.
+- **The export signature**: Departi's export key, from the key history you downloaded, signed the file. The key must be an export key, not revoked, and valid on the day the export was issued.
+
+The signature shows that Departi issued the file unchanged, including its summary, its coverage periods and its methodology statement. What makes an entry trustworthy is still the entry's own seal, checked line by line below. The export says it itself: Departi does not certify presence. This is a contemporaneous record with disclosed methodology.
 
 ## Reading the report
 
